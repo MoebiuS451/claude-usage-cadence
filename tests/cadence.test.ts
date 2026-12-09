@@ -52,7 +52,7 @@ test('the theme look drops the brown band for a light veil and theme colours', {
   await band.unmount()
 })
 
-test('the Burn button sits in the band and toggles Agent Burn Windows through PowerShell', async ($, on) => {
+test('the Burn button sits in the band and toggles AI Usage Radar through PowerShell', async ($, on) => {
   const calls: { argv: readonly string[]; env?: Record<string, string> }[] = []
   on('process.run', ($: any, e: any) => {
     calls.push({ argv: e.argv, env: e.init?.env })
@@ -66,7 +66,7 @@ test('the Burn button sits in the band and toggles Agent Burn Windows through Po
   const call = calls[0]
   expect(call?.argv[0]).toBe('powershell.exe')
   expect(call?.argv.at(-1)).toContain('ShowWindow')
-  expect(call?.env?.CADENCE_AGENT_BURN).toContain('agent-burn-windows.exe')
+  expect(call?.env?.CADENCE_APP).toContain('ai-usage-radar.exe')
   await band.unmount()
 })
 

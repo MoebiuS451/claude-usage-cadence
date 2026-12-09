@@ -1,18 +1,18 @@
 {
   "name": "usage-cadence",
-  "version": "0.5.15",
-  "description": "A band above the prompt: how much of your 5-hour and 7-day usage is left, when each resets, and whether the prompt cache is warm or cold, plus a flame button that opens Agent Burn Windows for history and projection graphs. A fork of Ribbon by Jay E / RoboNuggets. Released 2026-12-02.",
+  "version": "0.5.16",
+  "description": "A band above the prompt: how much of your 5-hour and 7-day usage is left, when each resets, and whether the prompt cache is warm or cold, plus a flame button that opens AI Usage Radar (formerly Agent Burn Windows) for history and projection graphs. A fork of Ribbon by Jay E / RoboNuggets. Released 2026-12-09.",
   "author": { "name": "Olivier BERTHIER Msc" },
   "homepage": "https://github.com/MoebiuS451/claude-usage-cadence",
   "repository": "https://github.com/MoebiuS451/claude-usage-cadence",
   "license": "MIT",
-  "keywords": ["usage", "rate-limit", "prompt-cache", "quota", "agent-burn", "mod", "claude-code"],
+  "keywords": ["usage", "rate-limit", "prompt-cache", "quota", "agent-burn", "ai-usage-radar", "mod", "claude-code"],
   "types": "./types/index.d.ts",
   "userConfig": {
     "look": {
       "type": "string",
       "title": "Band look",
-      "description": "theme-look (default): follows your Claude theme (theme colours, a light veil instead of a solid band, Agent Burn Windows' typeface, an animated cat). ribbon-original: Ribbon's original look (dark brown band, orange and yellow, its robot), kept as a tribute.",
+      "description": "theme-look (default): follows your Claude theme (theme colours, a light veil instead of a solid band, the companion app's typeface, an animated cat). ribbon-original: Ribbon's original look (dark brown band, orange and yellow, its robot), kept as a tribute.",
       "options": ["theme-look", "ribbon-original"],
       "default": "theme-look"
     },
@@ -26,13 +26,13 @@
     "burnButton": {
       "type": "boolean",
       "title": "Burn button",
-      "description": "Shows a flame button that opens Agent Burn Windows (history, projection graphs); a second press minimizes it. Windows only.",
+      "description": "Shows a flame button that opens AI Usage Radar (history, projection graphs); a second press minimizes it. Windows only.",
       "default": true
     },
     "agentBurnPath": {
       "type": "string",
-      "title": "Agent Burn Windows path",
-      "description": "Leave empty for the installer's default location (%LOCALAPPDATA%\\Agent Burn Windows\\agent-burn-windows.exe).",
+      "title": "AI Usage Radar path",
+      "description": "Leave empty for the installer's default location (%LOCALAPPDATA%\\AI Usage Radar\\ai-usage-radar.exe, then an old Agent Burn Windows install).",
       "default": ""
     }
   }

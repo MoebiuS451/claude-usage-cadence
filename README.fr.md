@@ -7,7 +7,7 @@
 Un mod Claude Code : un bandeau au-dessus du prompt qui montre ce qui reste de vos quotas sur 7 jours et sur
 5 heures, quand chaque fenêtre se réinitialise, si le cache du prompt est chaud ou froid, et ce que coûterait
 le prochain message pour le recharger. Un bouton **Burn** ouvre
-[Agent Burn Windows](#agent-burn-windows-facultatif) pour l'historique et les graphes de projection. Le
+[AI Usage Radar](#ai-usage-radar-facultatif) pour l'historique et les graphes de projection. Le
 README anglais fait foi.
 
 Fait partie des [mods MoebiuS451](https://github.com/MoebiuS451/claude-plugins) : une seule marketplace pour
@@ -27,14 +27,14 @@ de Ribbon et y ajoute sa propre apparence, un chat pour mascotte et le bouton Bu
   du rechargement de la conversation au prochain message. Le chat bouge tant que le cache est chaud et dort
   quand il est froid.
 - **USAGE** plie et déplie la carte du cache (graphes et colonnes de coût).
-- **Burn** (🔥, une flamme pour tenir dans n'importe quelle police de thème) ouvre, restaure ou réduit Agent
-  Burn Windows.
+- **Burn** (🔥, une flamme pour tenir dans n'importe quelle police de thème) ouvre, restaure ou réduit AI
+  Usage Radar.
 
 ## Apparences
 
 | Apparence | Rendu |
 | :-- | :-- |
-| `theme-look` (par défaut) | Suit votre thème Claude actuel, clair ou sombre : couleurs du thème, voile translucide au lieu d'un bandeau plein, dessins du cache recolorés pour le clair et le sombre, dans la police d'Agent Burn Windows (Segoe UI Variable), et le chat animé |
+| `theme-look` (par défaut) | Suit votre thème Claude actuel, clair ou sombre : couleurs du thème, voile translucide au lieu d'un bandeau plein, dessins du cache recolorés pour le clair et le sombre, dans la police de l'application associée (Segoe UI Variable), et le chat animé |
 | `ribbon-original` | L'apparence d'origine de Ribbon (bandeau brun foncé, orange et jaune, carte du cache, son robot pixel), conservée en hommage |
 
 ## Installation
@@ -68,13 +68,20 @@ claude plugin install usage-cadence@moebius451
 
 Les réglages repartent de leurs valeurs par défaut.
 
-### Agent Burn Windows (facultatif)
+### AI Usage Radar (facultatif)
 
 Le bouton **Burn** ne fait qu'ouvrir une autre application : Cadence ne dessine lui-même aucun graphe
-d'historique. Pour en profiter, installer **Agent Burn Windows** avant Cadence :
-[scarlabeboy/agent-burn-windows-wsl — Releases](https://github.com/scarlabeboy/agent-burn-windows-wsl/releases)
-(MIT). Lancer son installeur Windows ; il s'installe par défaut dans `%LOCALAPPDATA%\Agent Burn Windows\`,
+d'historique. Pour en profiter, installer **AI Usage Radar** avant Cadence :
+[scarlabeboy/ai-usage-radar — Releases](https://github.com/scarlabeboy/ai-usage-radar/releases)
+(MIT). Lancer son installeur Windows ; il s'installe par défaut dans `%LOCALAPPDATA%\AI Usage Radar\`,
 là où Cadence le cherche. Installé ailleurs : renseigner `agentBurnPath`.
+
+AI Usage Radar est la même application qu'**Agent Burn Windows** (jusqu'à la 0.8.x), renommée à partir de la
+0.9.0 dans le même dépôt, que GitHub redirige depuis l'ancienne adresse (`agent-burn-windows-wsl`). Elle
+s'installe comme une nouvelle application à côté de l'ancienne et en copie réglages et historique au premier
+lancement. Cadence cherche d'abord la nouvelle, puis une ancienne installation d'Agent Burn Windows : le bouton
+Burn continue donc de fonctionner pendant le passage ; désinstaller l'ancienne une fois la nouvelle en service
+(les deux interrogent les quotas en ligne).
 
 Avant de l'installer : l'application lit la connexion OAuth de Claude Code pour interroger les quotas.
 Laisser son réglage « Renew the Claude Code sign-in » désactivé (par défaut) pour qu'elle ne réécrive jamais
@@ -91,8 +98,8 @@ Dans la boîte de réglages du plugin, ou `/plugin configure usage-cadence@moebi
 | :-- | :-- | :-- |
 | Band look (`look`) | **theme-look**, ribbon-original | theme-look suit votre thème Claude, avec le chat ; ribbon-original est le bandeau brun de Ribbon avec son robot. |
 | Band veil (`veil`) | none, **light**, medium | Opacité du fond du bandeau en theme-look ; none laisse voir le panneau de l'app. Sans effet dans le terminal. |
-| Burn button (`burnButton`) | **on**, off | Affiche le bouton flamme qui ouvre Agent Burn Windows ; un second appui le réduit. Windows seulement. |
-| Agent Burn Windows path (`agentBurnPath`) | **vide** | Vide : emplacement par défaut de l'installeur ; sinon le chemin complet d'`agent-burn-windows.exe`. |
+| Burn button (`burnButton`) | **on**, off | Affiche le bouton flamme qui ouvre AI Usage Radar ; un second appui le réduit. Windows seulement. |
+| App path (`agentBurnPath`) | **vide** | Vide : emplacement par défaut de l'installeur (AI Usage Radar, puis une ancienne installation d'Agent Burn Windows) ; sinon le chemin complet d'`ai-usage-radar.exe`. |
 
 ## Fonctionnement
 
@@ -109,7 +116,7 @@ Le mod ne calcule et ne télécharge rien : les quotas viennent de Claude Code l
 | `ui.render` (`AbovePrompt`) | Dessine le bandeau et, déplié, la carte du cache. |
 
 Le seul programme qu'il lance est PowerShell, quand on appuie sur **Burn**, pour ouvrir, restaurer ou réduire
-la fenêtre d'Agent Burn Windows. Aucun `eval`, aucune modification de l'app ni de binaire.
+la fenêtre d'AI Usage Radar. Aucun `eval`, aucune modification de l'app ni de binaire.
 
 Chaud ou froid se déduit d'une durée de vie supposée du cache de 60 minutes, et les coûts viennent d'une table
 de prix fixe (`hooks/cache-art.ts`). Ce sont des estimations.
@@ -122,7 +129,7 @@ et l'historique Git, et conserve l'apparence de Ribbon sous le nom `ribbon-origi
 bandeau, avec USAGE à la place du bouton Show / Hide de Ribbon et Burn à son emplacement. Le README d'origine
 de Ribbon est conservé dans [docs/README-ribbon.md](docs/README-ribbon.md).
 
-Agent Burn Windows dérive d'[agent-burn](https://github.com/Melvynx/agent-burn) (Melvynx), lui-même dérivé de
+AI Usage Radar (ex-Agent Burn Windows) dérive d'[agent-burn](https://github.com/Melvynx/agent-burn) (Melvynx), lui-même dérivé de
 [ccusage](https://github.com/ccusage/ccusage).
 
 MIT : la licence de Ribbon s'applique, et les modifications de Cadence sont publiées sous la même licence

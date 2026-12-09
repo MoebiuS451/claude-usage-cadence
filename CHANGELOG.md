@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.16 — 2026-12-09
+
+- The Burn button opens **AI Usage Radar**, the new name of Agent Burn Windows (same app and repository,
+  `scarlabeboy/ai-usage-radar`, renamed from 0.9.0). It looks for `%LOCALAPPDATA%\AI Usage Radar\ai-usage-radar.exe`
+  first, then for an old Agent Burn Windows install, so nothing breaks during the move. A path set in
+  `agentBurnPath` is used as is. The setting keeps its name.
+- README (English and French): the optional app is now AI Usage Radar, with its new download address.
+
 ## 0.5.15 — 2026-12-02
 
 - Repository renamed `MoebiuS451/claude-usage-cadence` (repositories start with their target, the plugin name

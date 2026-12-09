@@ -4,7 +4,7 @@
 // 'ribbon' is Ribbon's own warm dark band, colour for colour.
 // 'theme' follows the person's theme: theme keys for text, a light veil (or
 // none) instead of the brown band, and the cache drawings recoloured and set in
-// Agent Burn Windows' typeface (Segoe UI Variable) so the two read as one.
+// the companion app's typeface (Segoe UI Variable) so the two read as one.
 
 import { BG, EMPTY, HUE, LINE, MUTED, ORANGE, TEXT, YELLOW } from './cache-art'
 
@@ -43,14 +43,14 @@ export const paletteOf = (look: LookName, veil: VeilName, surface: string): Pale
   }
 }
 
-/** Agent Burn Windows' typeface, from its stylesheet. */
+/** The companion app's typeface, from its stylesheet. */
 const AGENT_BURN_FONT = `"Segoe UI Variable", "Segoe UI", system-ui, sans-serif`
 
 /**
  * Recolours one of the cache drawings for the theme look. CSS rules win over
  * presentation attributes, so the drawing is left as drawn and a style block
  * maps Ribbon's colours to light and dark ones; the brown ground goes clear and
- * the text takes Agent Burn Windows' typeface.
+ * the text takes the companion app's typeface.
  */
 export const themeSvg = (svg: string): string => {
   const rule = (hex: string, dark: string, light: string) =>
@@ -70,8 +70,11 @@ export const themeSvg = (svg: string): string => {
   return open < 0 ? svg : svg.slice(0, open + 1) + style + svg.slice(open + 1)
 }
 
-/** Where the Agent Burn Windows installer puts the app, for one user. */
-export const AGENT_BURN_DEFAULT = '%LOCALAPPDATA%\\Agent Burn Windows\\agent-burn-windows.exe'
+/** Where the AI Usage Radar installer puts the app, for one user. */
+export const APP_DEFAULT = '%LOCALAPPDATA%\\AI Usage Radar\\ai-usage-radar.exe'
+
+/** Where the app's earlier name, Agent Burn Windows (up to 0.8.x), was installed. Tried when the default is absent. */
+export const APP_LEGACY = '%LOCALAPPDATA%\\Agent Burn Windows\\agent-burn-windows.exe'
 
 /**
  * Win32 helpers for the toggle. `Find` walks every top-level window of the
@@ -113,19 +116,22 @@ const WIN32 = [
 ].join(' ')
 
 /**
- * Toggles Agent Burn Windows. Not running: starts it. Hidden in the
+ * Toggles AI Usage Radar (formerly Agent Burn Windows). Not running: starts it. Hidden in the
  * notification area, or minimized: shows and restores it, in front. Shown:
  * minimizes it. The path travels in an environment variable, so no quoting
  * reaches the script; exit 2 means the app is neither running nor installed there.
  */
 const TOGGLE = [
   "$ErrorActionPreference = 'Stop'",
-  '$exe = [Environment]::ExpandEnvironmentVariables($env:CADENCE_AGENT_BURN)',
+  '$exe = [Environment]::ExpandEnvironmentVariables($env:CADENCE_APP)',
+  '$old = [Environment]::ExpandEnvironmentVariables($env:CADENCE_APP_LEGACY)',
+  'if (-not (Test-Path -LiteralPath $exe) -and $old -and (Test-Path -LiteralPath $old)) { $exe = $old }',
   `Add-Type -TypeDefinition '${WIN32}'`,
   '$name = [IO.Path]::GetFileNameWithoutExtension($exe)',
+  "$title = if ($name -eq 'agent-burn-windows') { 'Agent Burn Windows' } else { 'AI Usage Radar' }",
   '$p = Get-Process -Name $name -ErrorAction SilentlyContinue | Select-Object -First 1',
   'if (-not $p) { if (-not (Test-Path -LiteralPath $exe)) { exit 2 }; Start-Process -FilePath $exe; "opened"; exit 0 }',
-  "$h = [CadenceWin]::Find([uint32]$p.Id, 'Agent Burn Windows')",
+  "$h = [CadenceWin]::Find([uint32]$p.Id, $title)",
   'if ($h -eq [IntPtr]::Zero) { Start-Process -FilePath $exe; "opened"; exit 0 }',
   'if (-not [CadenceWin]::IsWindowVisible($h) -or [CadenceWin]::IsIconic($h)) { [void][CadenceWin]::ShowWindow($h, 5); [void][CadenceWin]::ShowWindow($h, 9); [CadenceWin]::Front($h); "restored" } ' +
     'else { [void][CadenceWin]::ShowWindow($h, 6); "minimized" }',
@@ -135,6 +141,8 @@ export const toggleArgv = (): string[] => [
   'powershell.exe', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-Command', TOGGLE,
 ]
 
+/** A path set by the person is used as is; empty, the default location, then the old name's. */
 export const toggleEnv = (path: string): Record<string, string> => ({
-  CADENCE_AGENT_BURN: path.trim() || AGENT_BURN_DEFAULT,
+  CADENCE_APP: path.trim() || APP_DEFAULT,
+  CADENCE_APP_LEGACY: path.trim() ? '' : APP_LEGACY,
 })

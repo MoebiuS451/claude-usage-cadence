@@ -11,8 +11,8 @@ import { paletteOf, themeSvg, toggleArgv, toggleEnv } from './look'
 import type { LookName, VeilName } from './look'
 
 // Cadence, a fork of Ribbon by Jay E / RoboNuggets (MIT). The 'ribbon' look is
-// Ribbon as it shipped; Cadence only adds a Burn button that opens Agent Burn
-// Windows, and a 'theme' look that follows the person's theme.
+// Ribbon as it shipped; Cadence only adds a Burn button that opens AI Usage
+// Radar, and a 'theme' look that follows the person's theme.
 //
 // Ribbon's own description follows.
 //
@@ -176,7 +176,7 @@ export const register: Register = (on, options) => {
     // Both buttons are the app's own buttons, as Ribbon drew Show / Hide: the
     // label in the theme's font and colours, no styling of ours. (Under a light
     // theme they fade on Ribbon's brown band, as Ribbon's own button did.)
-    // Burn: opens or restores Agent Burn Windows, the next press minimizes it.
+    // Burn: opens or restores AI Usage Radar, the next press minimizes it.
     const burn = showBurn ? (
       <Box key="burn" flexShrink={0} alignItems="flex-start" marginRight={1}>
         <Button
@@ -188,9 +188,9 @@ export const register: Register = (on, options) => {
           onPress={async () => {
             try {
               const r = await $.process.run(toggleArgv(), { env: toggleEnv(appPath), timeoutMs: 15_000 })
-              if (r.exitCode !== 0) $.ui.toast('Agent Burn Windows not found: check the agentBurnPath setting')
+              if (r.exitCode !== 0) $.ui.toast('AI Usage Radar not found: check the agentBurnPath setting')
             } catch {
-              $.ui.toast('Agent Burn Windows could not be started on this machine')
+              $.ui.toast('AI Usage Radar could not be started on this machine')
             }
           }}
         />

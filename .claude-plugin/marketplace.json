@@ -4,12 +4,12 @@
     "name": "Olivier BERTHIER Msc",
     "url": "https://github.com/MoebiuS451"
   },
-  "description": "Usage Cadence, a Claude Code mod: usage and prompt-cache band with a Burn button for Agent Burn Windows.",
+  "description": "Usage Cadence, a Claude Code mod: usage and prompt-cache band with a Burn button for AI Usage Radar.",
   "plugins": [
     {
       "name": "usage-cadence",
       "source": "./",
-      "description": "Usage and prompt-cache band above the prompt, with a Burn button that opens Agent Burn Windows. A fork of Ribbon.",
+      "description": "Usage and prompt-cache band above the prompt, with a Burn button that opens AI Usage Radar. A fork of Ribbon.",
       "author": {
         "name": "Olivier BERTHIER Msc",
         "url": "https://github.com/MoebiuS451"

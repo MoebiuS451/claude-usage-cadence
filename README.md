@@ -6,7 +6,7 @@ English | [Français](README.fr.md)
 
 A Claude Code mod: a band above the prompt that shows how much of your 7-day and 5-hour usage is left and
 when each window resets, whether the prompt cache is warm or cold, and what the next message would cost to
-re-cache. A **Burn** button opens [Agent Burn Windows](#agent-burn-windows-optional) for history and
+re-cache. A **Burn** button opens [AI Usage Radar](#ai-usage-radar-optional) for history and
 projection graphs.
 
 Part of the [MoebiuS451 mods](https://github.com/MoebiuS451/claude-plugins): one marketplace for Cadence and
@@ -24,13 +24,13 @@ Ribbon's code and adds its own look, a cat mascot and the Burn button (see [Cred
   re-caching the conversation on the next message. The cat bobs while the cache is warm and sleeps when it is
   cold.
 - **USAGE** folds and unfolds the cache card (graphs and cost columns).
-- **Burn** (🔥, a flame so it fits any theme's font) opens, restores or minimizes Agent Burn Windows.
+- **Burn** (🔥, a flame so it fits any theme's font) opens, restores or minimizes AI Usage Radar.
 
 ## Looks
 
 | Look | What you get |
 | :-- | :-- |
-| `theme-look` (default) | Follows your current Claude theme, light or dark: theme colours, a translucent veil instead of a solid band, cache drawings recoloured for light and dark, set in Agent Burn Windows' typeface (Segoe UI Variable), and the animated cat |
+| `theme-look` (default) | Follows your current Claude theme, light or dark: theme colours, a translucent veil instead of a solid band, cache drawings recoloured for light and dark, set in the companion app's typeface (Segoe UI Variable), and the animated cat |
 | `ribbon-original` | Ribbon's original look (dark brown band, orange and yellow, cache card, its pixel robot), kept as a tribute |
 
 ## Install
@@ -62,13 +62,19 @@ claude plugin install usage-cadence@moebius451
 
 Settings start again from their defaults.
 
-### Agent Burn Windows (optional)
+### AI Usage Radar (optional)
 
 The **Burn** button only opens another app; Cadence draws no history graphs itself. If you want it, install
-**Agent Burn Windows** before Cadence:
-[scarlabeboy/agent-burn-windows-wsl — Releases](https://github.com/scarlabeboy/agent-burn-windows-wsl/releases)
-(MIT). Run its Windows installer; it goes to `%LOCALAPPDATA%\Agent Burn Windows\` by default, which is where
+**AI Usage Radar** before Cadence:
+[scarlabeboy/ai-usage-radar — Releases](https://github.com/scarlabeboy/ai-usage-radar/releases)
+(MIT). Run its Windows installer; it goes to `%LOCALAPPDATA%\AI Usage Radar\` by default, which is where
 Cadence looks for it. Installed elsewhere: set `agentBurnPath`.
+
+AI Usage Radar is the same app as **Agent Burn Windows** (up to 0.8.x), renamed from 0.9.0 in the same
+repository, which GitHub redirects from the old address (`agent-burn-windows-wsl`). It installs as a new app
+beside the old one and copies its settings and history on first launch. Cadence looks for the new app first,
+then for an old Agent Burn Windows install, so the Burn button keeps working during the move; uninstall the old
+app once the new one runs (both read the quotas online).
 
 Before installing it: the app reads Claude Code's OAuth sign-in to query quotas. Keep its "Renew the Claude
 Code sign-in" setting off (the default) so it never rewrites `~\.claude\.credentials.json`. Claude quota
@@ -84,8 +90,8 @@ In the plugin's settings dialog, or `/plugin configure usage-cadence@moebius451`
 | :-- | :-- | :-- |
 | Band look (`look`) | **theme-look**, ribbon-original | theme-look follows your Claude theme, with the cat; ribbon-original is Ribbon's brown band with its robot. |
 | Band veil (`veil`) | none, **light**, medium | How opaque the band's background is in theme-look; none lets the app's panel show through. No effect in the terminal. |
-| Burn button (`burnButton`) | **on**, off | Shows the flame button that opens Agent Burn Windows; a second press minimizes it. Windows only. |
-| Agent Burn Windows path (`agentBurnPath`) | **empty** | Empty uses the installer's default location; otherwise the full path to `agent-burn-windows.exe`. |
+| Burn button (`burnButton`) | **on**, off | Shows the flame button that opens AI Usage Radar; a second press minimizes it. Windows only. |
+| App path (`agentBurnPath`) | **empty** | Empty uses the installer's default location (AI Usage Radar, then an old Agent Burn Windows install); otherwise the full path to `ai-usage-radar.exe`. |
 
 ## How it works
 
@@ -101,8 +107,8 @@ The mod computes and downloads nothing: usage comes from Claude Code itself (`se
 | `turn.complete` | Updates the cache state and the cost estimate at the end of each turn. |
 | `ui.render` (`AbovePrompt`) | Draws the band and, unfolded, the cache card. |
 
-The only program it runs is PowerShell, when you press **Burn**, to open, restore or minimize the Agent Burn
-Windows window. No `eval`, no app or binary patching.
+The only program it runs is PowerShell, when you press **Burn**, to open, restore or minimize the AI Usage Radar
+window. No `eval`, no app or binary patching.
 
 Warm or cold is inferred from an assumed 60-minute cache lifetime, and costs come from a fixed price table
 (`hooks/cache-art.ts`). Both are estimates.
@@ -115,7 +121,7 @@ and keeps Ribbon's look as `ribbon-original`, as a tribute: the same band, with 
 Show / Hide button and Burn in its spot. Ribbon's original README is kept in
 [docs/README-ribbon.md](docs/README-ribbon.md).
 
-Agent Burn Windows is derived from [agent-burn](https://github.com/Melvynx/agent-burn) (Melvynx), itself
+AI Usage Radar (formerly Agent Burn Windows) is derived from [agent-burn](https://github.com/Melvynx/agent-burn) (Melvynx), itself
 derived from [ccusage](https://github.com/ccusage/ccusage).
 
 MIT: Ribbon's licence applies, and Cadence's changes are released under the same licence ([LICENSE](LICENSE)).
